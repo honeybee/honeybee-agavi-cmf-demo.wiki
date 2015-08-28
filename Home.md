@@ -1,1 +1,3 @@
-Welcome to the honeybee-agavi-cmf-demo wiki!
+The Honeybee-Agavi Content Management Framework (CMF) is based on the [Honeybee](https://github.com/honeybee/honeybee) CQRS and Event Sourcing library which includes framework bindings for the [Agavi](https://github.com/agavi/agavi) MVC framework. It provides a modular and scalable application infrastructure to facilitate construction of sophisticated content managment systems (CMS) while supporting a Domain Driven Design (DDD) methodology.
+
+This wiki is currently being expanded as the demo application and underlying libraries are improved. If you have questions you can find support at irc://irc.freenode.org/honeybee.
