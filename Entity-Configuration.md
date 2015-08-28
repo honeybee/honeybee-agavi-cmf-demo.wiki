@@ -32,7 +32,8 @@ The **Owner** resource is simple with no relationships to other types. For the a
         <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
         <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
         <description>
-            Defines a set of attributes that are used to manage a owner aggregate-root's internal state.
+            Defines a set of attributes that are used to manage a owner 
+            aggregate-root's internal state.
         </description>
         <options>
             <option name="vendor">HBDemo</option>
@@ -41,31 +42,38 @@ The **Owner** resource is simple with no relationships to other types. For the a
         </options>
         <!-- attribute definitions -->
         <attributes>
-            <!-- This attribute is a string with options for min and max length -->
+            <!-- 
+                 This attribute is a string with options for min 
+                 and max length.
+            -->
             <attribute name="name" type="text">
                 <option name="min_length">1</option>
                 <option name="max_length">100</option>
             </attribute>
 
-            <!-- A valid email address -->
+            <!-- A valid email address. -->
             <attribute name="email" type="email" />
 
-            <!-- A string to contain a password hash with a fixed length -->
+            <!-- A string to contain a password hash with a fixed length. -->
             <attribute name="password_hash" type="text">
                 <option name="min_length">60</option>
                 <option name="max_length">60</option>
             </attribute>
 
-            <!-- A token string of fixed length containing characters in the class [a-f0-9],
-                 automatically generated if not provided -->
+            <!-- 
+                 A token string of fixed length containing characters in the 
+                 class [a-f0-9], automatically generated if not provided.
+            -->
             <attribute name="authorization_token" type="token">
                 <option name="min_length">20</option>
                 <option name="max_length">20</option>
                 <option name="default_value">auto_gen</option>
             </attribute>
 
-            <!-- A full PHP native DateTime value rendered to ISO8601 format,
-                 including microseconds when serialized -->
+            <!-- 
+                 A full PHP native DateTime value rendered to ISO8601 format,
+                 including microseconds when serialized.
+            -->
             <attribute name="authorization_expires" type="timestamp" />
             
             <!-- A list of images with associated metadata -->
@@ -96,7 +104,8 @@ The default `standard` projection type configuration includes the attributes fro
             <option name="is_hierarchical">false</option>
         </options>
         <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+        <xi:include href="../aggregate_root.xml" 
+            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
             xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
         </xi:include>
     </type_definition>
@@ -135,7 +144,8 @@ The **Account** is expected to have a **n:1** relationship to **Owner**. Here we
         <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
         <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
         <description>
-            Defines a set of attributes that are used to manage a account aggregate-root's internal state.
+            Defines a set of attributes that are used to manage a account 
+            aggregate-root's internal state.
         </description>
         <options>
             <option name="vendor">HBDemo</option>
@@ -155,8 +165,10 @@ The **Account** is expected to have a **n:1** relationship to **Owner**. Here we
                 <option name="default_value">auto_gen</option>
             </attribute>
             
-            <!-- This is a collection of entity references, which can be of mixed types,
-                 specified in the 'entity_types' option -->
+            <!-- 
+                 This is a collection of entity references, which can be 
+                 of mixed types, specified in the 'entity_types' option.
+            -->
             <attribute name="owner" type="entity-reference-list">
                 <option name="min_count">1</option>
                 <option name="max_count">1</option>
@@ -168,7 +180,10 @@ The **Account** is expected to have a **n:1** relationship to **Owner**. Here we
     </type_definition>
     
     <reference_definitions>
-        <!-- This reference definition defines the reference expected in the 'owner' attribute -->
+        <!-- 
+            This reference definition defines the reference expected
+            in the 'owner' attribute.
+        -->
         <reference_definition name="Owner">
             <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
             <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
@@ -199,7 +214,8 @@ The `standard` projection includes the attributes from the aggregate root type, 
             <option name="is_hierarchical">false</option>
         </options>
         <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+        <xi:include href="../aggregate_root.xml" 
+            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
             xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
         </xi:include>
     </type_definition>
@@ -224,7 +240,7 @@ The `standard` projection includes the attributes from the aggregate root type, 
 
 ---
 ######Consistency of mirrored values
-Mirrored values in projections are kept up to date simply by configuring a resource event handler to listen to modification events on the related resources event channels. This is explained in more detail in the section on [Events][2]
+Mirrored values in projections are kept up to date simply by configuring a resource event handler to listen to modification events on the related resources event channels. This is explained in more detail in the section on [[event handling|Event-Handling]].
 
 ---
 
@@ -261,8 +277,10 @@ The **Topic** has an **n:1** relationship to an **Account**. The configuration i
             <!-- a string of any length -->
             <attribute name="description" type="text" />
             
-            <!-- This is a collection of entity references, which can be of mixed types,
-                 specified in the 'entity_types' option -->
+            <!-- 
+                 This is a collection of entity references, which can be of 
+                 mixed types, specified in the 'entity_types' option.
+            -->
             <attribute name="account" type="entity-reference-list">
                 <option name="min_count">1</option>
                 <option name="max_count">1</option>
@@ -274,7 +292,10 @@ The **Topic** has an **n:1** relationship to an **Account**. The configuration i
     </type_definition>
     
     <reference_definitions>
-        <!-- This reference definition defines the reference expected in the 'account' attribute -->
+        <!-- 
+            This reference definition defines the reference expected in 
+            the 'account' attribute.
+        -->
         <reference_definition name="Account">
             <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
             <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
@@ -306,7 +327,8 @@ The `standard` projection type for the **Topic** includes a mirrored value from 
             <option name="is_hierarchical">false</option>
         </options>
         <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+        <xi:include href="../aggregate_root.xml" 
+            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
             xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
         </xi:include>
     </type_definition>
@@ -412,7 +434,8 @@ The `standard` projection also extends the same configuration concept where we m
             <option name="is_hierarchical">false</option>
         </options>
         <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+        <xi:include href="../aggregate_root.xml" 
+            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
             xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
         </xi:include>
     </type_definition>
@@ -448,4 +471,3 @@ The `standard` projection also extends the same configuration concept where we m
 All the entity types and relationships in our system are now modelled according to our initial schema design.
 
 [1]: https://github.com/honeybee/trellis
-[2]: ./events.md
