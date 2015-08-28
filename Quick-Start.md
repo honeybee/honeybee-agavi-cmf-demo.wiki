@@ -1,5 +1,5 @@
 <!-- #Quick Start -->
-Once the application is [installed](/README.md#installation) and running, you may wish to see the demo application in action. Later you can follow a more methodical approach in learning how the application is created and configured, enabling you to start implementing your own application ideas.
+Once the application is [installed](https://github.com/honeybee/honeybee-agavi-cmf-demo/blob/master/README.md#installation) and running, you may wish to see the demo application in action. Later you can follow a more methodical approach in learning how the application is created and configured, enabling you to start implementing your own application ideas.
 
 ---
 ######Composer scripts
