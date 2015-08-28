@@ -26,62 +26,61 @@ The **Owner** resource is simple with no relationships to other types. For the a
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Owner\Model\Aggregate"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Owner">
-        <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
-        <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
-        <description>
-            Defines a set of attributes that are used to manage a owner 
-            aggregate-root's internal state.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <attributes>
-            <!-- 
-                 This attribute is a string with options for min 
-                 and max length.
-            -->
-            <attribute name="name" type="text">
-                <option name="min_length">1</option>
-                <option name="max_length">100</option>
-            </attribute>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Owner">
+      <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
+      <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
+      <description>
+         Defines a set of attributes that are used to manage a owner 
+         aggregate-root's internal state.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <attributes>
+         <!-- 
+             This attribute is a string with options for min and 
+             max length.
+         -->
+         <attribute name="name" type="text">
+            <option name="min_length">1</option>
+            <option name="max_length">100</option>
+         </attribute>
 
-            <!-- A valid email address. -->
-            <attribute name="email" type="email" />
+         <!-- A valid email address. -->
+         <attribute name="email" type="email" />
 
-            <!-- A string to contain a password hash with a fixed length. -->
-            <attribute name="password_hash" type="text">
-                <option name="min_length">60</option>
-                <option name="max_length">60</option>
-            </attribute>
+         <!-- A password hash string with a fixed length. -->
+         <attribute name="password_hash" type="text">
+            <option name="min_length">60</option>
+            <option name="max_length">60</option>
+         </attribute>
 
-            <!-- 
-                 A token string of fixed length containing characters in the 
-                 class [a-f0-9], automatically generated if not provided.
-            -->
-            <attribute name="authorization_token" type="token">
-                <option name="min_length">20</option>
-                <option name="max_length">20</option>
-                <option name="default_value">auto_gen</option>
-            </attribute>
+         <!-- 
+             A token string of fixed length containing characters in the 
+             class [a-f0-9], automatically generated if not provided.
+         -->
+         <attribute name="authorization_token" type="token">
+            <option name="min_length">20</option>
+            <option name="max_length">20</option>
+            <option name="default_value">auto_gen</option>
+         </attribute>
 
-            <!-- 
-                 A full PHP native DateTime value rendered to ISO8601 format,
-                 including microseconds when serialized.
-            -->
-            <attribute name="authorization_expires" type="timestamp" />
-            
-            <!-- A list of images with associated metadata -->
-            <attribute name="images" type="image-list" />
-        </attributes>
-    </type_definition>
+         <!-- 
+             A full PHP native DateTime value rendered to ISO8601 format,
+             including microseconds when serialized.
+         -->
+         <attribute name="authorization_expires" type="timestamp" />
+         
+         <!-- A list of images with associated metadata -->
+         <attribute name="images" type="image-list" />
+      </attributes>
+   </type_definition>
 </type_schema>
-
 ```
 
 The default `standard` projection type configuration includes the attributes from the aggregate root type configuration, so we have nothing to add to the default for this projection.
