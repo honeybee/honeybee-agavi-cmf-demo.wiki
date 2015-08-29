@@ -89,27 +89,26 @@ The default `standard` projection type configuration includes the attributes fro
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Owner\Projection\Standard"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Owner">
-        <implementor>\Honeybee\Projection\ProjectionType</implementor>
-        <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
-        <description>
-            Defines the (normalized) strucuture of a default owner projection.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" 
-            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
-            xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
-        </xi:include>
-    </type_definition>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Owner">
+      <implementor>\Honeybee\Projection\ProjectionType</implementor>
+      <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
+      <description>
+         Defines the (normalized) strucuture of a default owner projection.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <xi:include href="../aggregate_root.xml" 
+         xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+         xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
+      </xi:include>
+   </type_definition>
 </type_schema>
-
 ```
 
 ---
@@ -137,59 +136,59 @@ The **Account** is expected to have a **n:1** relationship to **Owner**. Here we
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Account\Model\Aggregate"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Account">
-        <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
-        <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
-        <description>
-            Defines a set of attributes that are used to manage a account 
-            aggregate-root's internal state.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <attributes>
-            <attribute name="name" type="text">
-                <option name="min_length">1</option>
-                <option name="max_length">100</option>
-            </attribute>
-            
-            <attribute name="account_token" type="token">
-                <option name="min_length">20</option>
-                <option name="max_length">20</option>
-                <option name="default_value">auto_gen</option>
-            </attribute>
-            
-            <!-- 
-                 This is a collection of entity references, which can be 
-                 of mixed types, specified in the 'entity_types' option.
-            -->
-            <attribute name="owner" type="entity-reference-list">
-                <option name="min_count">1</option>
-                <option name="max_count">1</option>
-                <option name="entity_types">
-                    <option>Owner</option>
-                </option>
-            </attribute>
-        </attributes>
-    </type_definition>
-    
-    <reference_definitions>
-        <!-- 
-            This reference definition defines the reference expected
-            in the 'owner' attribute.
-        -->
-        <reference_definition name="Owner">
-            <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Owner\Model\Aggregate\OwnerType</option>
-            <option name="identifying_attribute">identifier</option>
-        </reference_definition>
-    </reference_definitions>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Account">
+      <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
+      <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
+      <description>
+         Defines a set of attributes that are used to manage a account 
+         aggregate-root's internal state.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <attributes>
+         <attribute name="name" type="text">
+            <option name="min_length">1</option>
+            <option name="max_length">100</option>
+         </attribute>
+         
+         <attribute name="account_token" type="token">
+            <option name="min_length">20</option>
+            <option name="max_length">20</option>
+            <option name="default_value">auto_gen</option>
+         </attribute>
+         
+         <!-- 
+             This is a collection of entity references, which can be 
+             of mixed types, specified in the 'entity_types' option.
+         -->
+         <attribute name="owner" type="entity-reference-list">
+            <option name="min_count">1</option>
+            <option name="max_count">1</option>
+            <option name="entity_types">
+               <option>Owner</option>
+            </option>
+         </attribute>
+      </attributes>
+   </type_definition>
+   
+   <reference_definitions>
+      <!-- 
+         This reference definition defines the reference expected
+         in the 'owner' attribute.
+      -->
+      <reference_definition name="Owner">
+         <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Owner\Model\Aggregate\OwnerType</option>
+         <option name="identifying_attribute">identifier</option>
+      </reference_definition>
+   </reference_definitions>
 </type_schema>
 ```
 
@@ -199,42 +198,41 @@ The `standard` projection includes the attributes from the aggregate root type, 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Account\Projection\Standard"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Account">
-        <implementor>\Honeybee\Projection\ProjectionType</implementor>
-        <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
-        <description>
-            Defines the (normalized) strucuture of a default account projection.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" 
-            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
-            xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
-        </xi:include>
-    </type_definition>
-    
-    <reference_definitions>
-        <reference_definition name="Owner">
-            <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Owner\Projection\Standard\OwnerType</option>
-            <option name="identifying_attribute">identifier</option>
-            <!-- referenced attribute definitions -->
-            <attributes>
-                <attribute name="name" type="text">
-                    <option name="mirrored">true</option>
-                </attribute>
-            </attributes>
-        </reference_definition>
-    </reference_definitions>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Account">
+      <implementor>\Honeybee\Projection\ProjectionType</implementor>
+      <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
+      <description>
+         Defines the (normalized) strucuture of a default account projection.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <xi:include href="../aggregate_root.xml" 
+         xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+         xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
+      </xi:include>
+   </type_definition>
+   
+   <reference_definitions>
+      <reference_definition name="Owner">
+         <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Owner\Projection\Standard\OwnerType</option>
+         <option name="identifying_attribute">identifier</option>
+         <!-- referenced attribute definitions -->
+         <attributes>
+            <attribute name="name" type="text">
+               <option name="mirrored">true</option>
+            </attribute>
+         </attributes>
+      </reference_definition>
+   </reference_definitions>
 </type_schema>
-
 ```
 
 ---
@@ -250,60 +248,60 @@ The **Topic** has an **n:1** relationship to an **Account**. The configuration i
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Topic\Model\Aggregate"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Topic">
-        <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
-        <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
-        <description>
-            Defines a set of attributes that are used to manage the topic aggregate root.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <attributes>
-            <!-- the url type is a string validated according to rfc2396 -->
-            <attribute name="url" type="url" />
-            
-            <!-- the topic title with a length constraint -->
-            <attribute name="title" type="text">
-                <option name="max_length">100</option>
-            </attribute>
-            
-            <!-- a string of any length -->
-            <attribute name="description" type="text" />
-            
-            <!-- 
-                 This is a collection of entity references, which can be of 
-                 mixed types, specified in the 'entity_types' option.
-            -->
-            <attribute name="account" type="entity-reference-list">
-                <option name="min_count">1</option>
-                <option name="max_count">1</option>
-                <option name="entity_types">
-                    <option>Account</option>
-                </option>
-            </attribute>
-        </attributes>
-    </type_definition>
-    
-    <reference_definitions>
-        <!-- 
-            This reference definition defines the reference expected in 
-            the 'account' attribute.
-        -->
-        <reference_definition name="Account">
-            <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\Honeybee\SystemAccount\Account\Model\Aggregate\AccountType</option>
-            <option name="identifying_attribute">identifier</option>
-        </reference_definition>
-    </reference_definitions>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Topic">
+      <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
+      <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
+      <description>
+         Defines a set of attributes that are used to manage the topic 
+         aggregate root.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <attributes>
+         <!-- the url type is a string validated according to rfc2396 -->
+         <attribute name="url" type="url" />
+         
+         <!-- the topic title with a length constraint -->
+         <attribute name="title" type="text">
+            <option name="max_length">100</option>
+         </attribute>
+         
+         <!-- a string of any length -->
+         <attribute name="description" type="text" />
+         
+         <!-- 
+             This is a collection of entity references, which can be of 
+             mixed types, specified in the 'entity_types' option.
+         -->
+         <attribute name="account" type="entity-reference-list">
+            <option name="min_count">1</option>
+            <option name="max_count">1</option>
+            <option name="entity_types">
+               <option>Account</option>
+            </option>
+         </attribute>
+      </attributes>
+   </type_definition>
+   
+   <reference_definitions>
+      <!-- 
+         This reference definition defines the reference expected in 
+         the 'account' attribute.
+      -->
+      <reference_definition name="Account">
+         <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\Honeybee\SystemAccount\Account\Model\Aggregate\AccountType</option>
+         <option name="identifying_attribute">identifier</option>
+      </reference_definition>
+   </reference_definitions>
 </type_schema>
-
 ```
 
 The `standard` projection type for the **Topic** includes a mirrored value from the referenced **Account** entity.
@@ -312,42 +310,41 @@ The `standard` projection type for the **Topic** includes a mirrored value from 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Topic\Projection\Standard"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Topic">
-        <implementor>\Honeybee\Projection\ProjectionType</implementor>
-        <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
-        <description>
-            Defines the (normalized) strucuture of the standard topic projection.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" 
-            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
-            xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
-        </xi:include>
-    </type_definition>
-    
-    <reference_definitions>
-        <reference_definition name="Account">
-            <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Account\Projection\Standard\AccountType</option>
-            <option name="identifying_attribute">identifier</option>
-            <!-- referenced attribute definitions -->
-            <attributes>
-                <attribute name="name" type="text">
-                    <option name="mirrored">true</option>
-                </attribute>
-            </attributes>
-        </reference_definition>
-    </reference_definitions>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Topic">
+      <implementor>\Honeybee\Projection\ProjectionType</implementor>
+      <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
+      <description>
+         Defines the (normalized) strucuture of the standard topic projection.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <xi:include href="../aggregate_root.xml" 
+         xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+         xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
+      </xi:include>
+   </type_definition>
+   
+   <reference_definitions>
+      <reference_definition name="Account">
+         <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Account\Projection\Standard\AccountType</option>
+         <option name="identifying_attribute">identifier</option>
+         <!-- referenced attribute definitions -->
+         <attributes>
+            <attribute name="name" type="text">
+               <option name="mirrored">true</option>
+            </attribute>
+         </attributes>
+      </reference_definition>
+   </reference_definitions>
 </type_schema>
-
 ```
 
 ###Comment entity configuration
@@ -357,59 +354,60 @@ The **Comment** has a **n:1** realtionship with both **Owner** (the person who c
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Comment\Model\Aggregate"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Comment">
-        <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
-        <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
-        <description>
-            Defines a set of attributes that are used to manage the comment aggregate root.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <attributes>
-            <!-- a string of any length -->
-            <attribute name="content" type="text" />
-            
-            <!-- The collection containing the reference to the Topic -->
-            <attribute name="topic" type="entity-reference-list">
-                <option name="min_count">1</option>
-                <option name="max_count">1</option>
-                <option name="entity_types">
-                    <option>Topic</option>
-                </option>
-            </attribute>
-            
-            <!-- The collection containing the reference to the Owner -->
-            <attribute name="owner" type="entity-reference-list">
-                <option name="min_count">1</option>
-                <option name="max_count">1</option>
-                <option name="entity_types">
-                    <option>Owner</option>
-                </option>
-            </attribute>
-        </attributes>
-    </type_definition>
-    
-    <reference_definitions>
-        <reference_definition name="Topic">
-            <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Topic\Model\Aggregate\TopicType</option>
-            <option name="identifying_attribute">identifier</option>
-        </reference_definition>
-        
-        <reference_definition name="Owner">
-            <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Owner\Model\Aggregate\OwnerType</option>
-            <option name="identifying_attribute">identifier</option>
-        </reference_definition>
-    </reference_definitions>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Comment">
+      <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
+      <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
+      <description>
+         Defines a set of attributes that are used to manage the comment 
+         aggregate root.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <attributes>
+         <!-- a string of any length -->
+         <attribute name="content" type="text" />
+         
+         <!-- The collection containing the reference to the Topic -->
+         <attribute name="topic" type="entity-reference-list">
+            <option name="min_count">1</option>
+            <option name="max_count">1</option>
+            <option name="entity_types">
+               <option>Topic</option>
+            </option>
+         </attribute>
+         
+         <!-- The collection containing the reference to the Owner -->
+         <attribute name="owner" type="entity-reference-list">
+            <option name="min_count">1</option>
+            <option name="max_count">1</option>
+            <option name="entity_types">
+               <option>Owner</option>
+            </option>
+         </attribute>
+      </attributes>
+   </type_definition>
+   
+   <reference_definitions>
+      <reference_definition name="Topic">
+         <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Topic\Model\Aggregate\TopicType</option>
+         <option name="identifying_attribute">identifier</option>
+      </reference_definition>
+      
+      <reference_definition name="Owner">
+         <implementor>\Honeybee\Model\Aggregate\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Model\Aggregate\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Owner\Model\Aggregate\OwnerType</option>
+         <option name="identifying_attribute">identifier</option>
+      </reference_definition>
+   </reference_definitions>
 </type_schema>
 ```
 
@@ -419,51 +417,51 @@ The `standard` projection also extends the same configuration concept where we m
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <type_schema namespace="HBDemo\Commenting\Comment\Projection\Standard"
-    xmlns:xi="http://www.w3.org/2001/XInclude"
-    xmlns="http://berlinonline.net/trellis/1.0/schema">
-    <type_definition name="Comment">
-        <implementor>\Honeybee\Projection\ProjectionType</implementor>
-        <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
-        <description>
-            Defines the (normalized) strucuture of the standard comment projection.
-        </description>
-        <options>
-            <option name="vendor">HBDemo</option>
-            <option name="package">Commenting</option>
-            <option name="is_hierarchical">false</option>
-        </options>
-        <!-- attribute definitions -->
-        <xi:include href="../aggregate_root.xml" 
-            xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
-            xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
-        </xi:include>
-    </type_definition>
-    
-    <reference_definitions>
-        <reference_definition name="Topic">
-            <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Topic\Projection\Standard\TopicType</option>
-            <option name="identifying_attribute">identifier</option>
-            <attributes>
-                <attribute name="title" type="text">
-                    <option name="mirrored">true</option>
-                </attribute>
-            </attributes>
-        </reference_definition>
-        
-        <reference_definition name="Owner">
-            <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
-            <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
-            <option name="referenced_type">\HBDemo\Commenting\Owner\Projection\Standard\OwnerType</option>
-            <option name="identifying_attribute">identifier</option>
-            <attributes>
-                <attribute name="name" type="text">
-                    <option name="mirrored">true</option>
-                </attribute>
-            </attributes>
-        </reference_definition>
-    </reference_definitions>
+   xmlns:xi="http://www.w3.org/2001/XInclude"
+   xmlns="http://berlinonline.net/trellis/1.0/schema">
+   <type_definition name="Comment">
+      <implementor>\Honeybee\Projection\ProjectionType</implementor>
+      <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
+      <description>
+         Defines the (normalized) strucuture of the standard comment projection.
+      </description>
+      <options>
+         <option name="vendor">HBDemo</option>
+         <option name="package">Commenting</option>
+         <option name="is_hierarchical">false</option>
+      </options>
+      <!-- attribute definitions -->
+      <xi:include href="../aggregate_root.xml" 
+         xpointer="xmlns(dt=http://berlinonline.net/trellis/1.0/schema)
+         xpointer(/dt:type_schema/dt:type_definition/dt:attributes)">
+      </xi:include>
+   </type_definition>
+   
+   <reference_definitions>
+      <reference_definition name="Topic">
+         <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Topic\Projection\Standard\TopicType</option>
+         <option name="identifying_attribute">identifier</option>
+         <attributes>
+            <attribute name="title" type="text">
+               <option name="mirrored">true</option>
+            </attribute>
+         </attributes>
+      </reference_definition>
+      
+      <reference_definition name="Owner">
+         <implementor>\Honeybee\Projection\ReferencedEntityType</implementor>
+         <entity_implementor>\Honeybee\Projection\ReferencedEntity</entity_implementor>
+         <option name="referenced_type">\HBDemo\Commenting\Owner\Projection\Standard\OwnerType</option>
+         <option name="identifying_attribute">identifier</option>
+         <attributes>
+            <attribute name="name" type="text">
+               <option name="mirrored">true</option>
+            </attribute>
+         </attributes>
+      </reference_definition>
+   </reference_definitions>
 </type_schema>
 ```
 
