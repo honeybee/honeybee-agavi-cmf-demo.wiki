@@ -1,5 +1,5 @@
 <!-- #Workflows -->
-Each aggregate root tyoe in the system has an associated workflow which manages its state and transitions. It is possible to fully customise the workflow configuration. We can configure the states to meet the requirements in these files:
+Every aggregate root type has an associated workflow which manages its state and transitions. It is possible to fully customise the workflow configuration. We can configure the states to meet the requirements in these files:
 
  * `config/Owner/workflows.xml`
  * `config/Account/workflows.xml`
