@@ -289,11 +289,13 @@ Here you can see the owner field is added to the main form, with an additional s
 >
    <ae:configuration>
       <view_configs>
-         <view_config scope="hbdemo.commenting.account.resource.modify">
+         <view_config 
+            scope="hbdemo.commenting.account.resource.modify">
             <output_formats>
                <output_format name="html">
                   <renderer_configs>
-                     <renderer_config subject="hbdemo.commenting.account">
+                     <renderer_config 
+                        subject="hbdemo.commenting.account">
                         <settings>
                            <setting name="template">
                               html/resource/as_fields_with_viewtemplate.twig
@@ -301,20 +303,23 @@ Here you can see the owner field is added to the main form, with an additional s
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="primary_activities">
+                     <renderer_config 
+                        subject="primary_activities">
                         <settings>
                            <setting name="default_activity_name">save_resource</setting>
                            <setting name="as_list">true</setting>
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="activity.save_resource">
+                     <renderer_config 
+                        subject="activity.save_resource">
                         <settings>
                            <setting name="template">html/activity/as_submit.twig</setting>
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="hbdemo.commenting.account.owner.owner">
+                     <renderer_config 
+                        subject="hbdemo.commenting.account.owner.owner">
                         <settings>
                            <setting name="css">sheet</setting>
                            <setting name="template">
@@ -529,11 +534,13 @@ In this view template we add attributes for referencing both the **Topic** and *
 >
    <ae:configuration>
       <view_configs>
-         <view_config scope="hbdemo.commenting.comment.resource.modify">
+         <view_config 
+            scope="hbdemo.commenting.comment.resource.modify">
             <output_formats>
                <output_format name="html">
                   <renderer_configs>
-                     <renderer_config subject="hbdemo.commenting.comment">
+                     <renderer_config 
+                        subject="hbdemo.commenting.comment">
                         <settings>
                            <setting name="template">
                               html/resource/as_fields_with_viewtemplate.twig
@@ -541,20 +548,23 @@ In this view template we add attributes for referencing both the **Topic** and *
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="primary_activities">
+                     <renderer_config 
+                        subject="primary_activities">
                         <settings>
                            <setting name="default_activity_name">save_resource</setting>
                            <setting name="as_list">true</setting>
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="activity.save_resource">
+                     <renderer_config 
+                        subject="activity.save_resource">
                         <settings>
                            <setting name="template">html/activity/as_submit.twig</setting>
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="hbdemo.commenting.comment.topic.topic">
+                     <renderer_config 
+                        subject="hbdemo.commenting.comment.topic.topic">
                         <settings>
                            <setting name="css">sheet</setting>
                            <setting name="template">
@@ -563,7 +573,8 @@ In this view template we add attributes for referencing both the **Topic** and *
                         </settings>
                      </renderer_config>
                      
-                     <renderer_config subject="hbdemo.commenting.comment.owner.owner">
+                     <renderer_config
+                        subject="hbdemo.commenting.comment.owner.owner">
                         <settings>
                            <setting name="css">sheet</setting>
                            <setting name="template">
