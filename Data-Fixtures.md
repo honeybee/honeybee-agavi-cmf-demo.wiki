@@ -188,16 +188,16 @@ class Fixture_20150810231335_InitialTestData extends Fixture
 {
     public function import(FixtureTargetInterface $fixture_target)
     {
-        $this->copyFixtureAssetsToTempLocation(
-            __DIR__ . DIRECTORY_SEPARATOR . 'assets'
+        $this->copyFixtureFilesToTempLocation(
+            __DIR__ . DIRECTORY_SEPARATOR . 'files'
         );
 
-        foreach ($this->getFixtureFiles() as $filename) {
-            $this->importFixtureFile($filename);
+        foreach ($this->getFixtureData() as $filename) {
+            $this->importFixtureData($filename);
         }
     }
 
-    protected function getFixtureFiles()
+    protected function getFixtureData()
     {
         return [
             __DIR__ . DIRECTORY_SEPARATOR . 'owner-data.json',
