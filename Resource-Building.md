@@ -52,7 +52,7 @@ Index settings are defined in the `<timestamp>_init_view_store` migration folder
 ###Owner mapping
 We will review the **Owner** mapping to make sure it suits the needs of our application. We expect to search on the `name` and potentially filter by `email` and `authorization_token` so here's what it looks like.
 
-######migration/20150804155729_create_owner_type/owner-standard-20150804155729-mapping.json
+######migration/20150804155729_create_owner/owner-standard-20150804155729-mapping.json
 ```json
 {
     "properties": {
@@ -103,7 +103,7 @@ Text fields are automatically rendered as Elasticsearch `multi_field` which prov
 ###Account mapping
 The **Account** has a simple mapping which also contains a default `object` mapping for it's embedded **Owner** reference and mirrored attributes. You can be more explicit in the mapping if you want specific mappings for `owner.*` fields.
 
-######migration/20150805155352_create_account_type/account-standard-20150805155352-mapping.json
+######migration/20150805155352_create_account/account-standard-20150805155352-mapping.json
 ```json
 {
     "properties": {
@@ -140,7 +140,7 @@ The **Account** has a simple mapping which also contains a default `object` mapp
 ###Topic mapping
 The **Topic** mapping follows the same defaults and includes an `object` type for its embedded reference to the **Account**.
 
-######migration/20150810181512_create_topic_type/topic-standard-20150810181512-mapping.json
+######migration/20150810181512_create_topic/topic-standard-20150810181512-mapping.json
 ```json
 {
     "properties": {
@@ -196,7 +196,7 @@ The **Topic** mapping follows the same defaults and includes an `object` type fo
 ###Comment mapping
 The **Comment** mapping contains a searchable `content` field with two `object` type mappings for its reference to **Owner** and **Topic**.
 
-######migration/20150810224420_create_comment_type/comment-standard-20150810224420-mapping.json
+######migration/20150810224420_create_comment/comment-standard-20150810224420-mapping.json
 ```json
 {
     "properties": {
