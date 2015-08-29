@@ -31,106 +31,105 @@ The **Owner** has the most complicated workflow with four states, *unverified*, 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <state_machines xmlns="urn:schemas-workflux:statemachine:0.5.0">
-    <state_machine name="hbdemo_commenting_owner_workflow_default">
+   <state_machine name="hbdemo_commenting_owner_workflow_default">
 
-        <initial name="unverified" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="promote">
-                <transition target="verified" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.owner.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.owner.resource</option>
-                </option>
+      <initial name="unverified" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="promote">
+            <transition target="verified" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.owner.resource.history</option>
             </option>
-        </initial>
-
-        <state name="verified" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="demote">
-                <transition target="unverified" />
-            </event>
-            <event name="promote">
-                <transition target="administrator" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.owner.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.owner.resource</option>
-                </option>
-                <option name="resource_hierarchy">
-                    <option name="route">hbdemo.commenting.owner.hierarchy</option>
-                </option>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.owner.resource</option>
             </option>
-        </state>
-        
-        <state name="administrator" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="demote">
-                <transition target="verified" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.owner.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.owner.resource</option>
-                </option>
-                <option name="resource_hierarchy">
-                    <option name="route">hbdemo.commenting.owner.hierarchy</option>
-                </option>
+         </option>
+      </initial>
+
+      <state name="verified" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="demote">
+            <transition target="unverified" />
+         </event>
+         <event name="promote">
+            <transition target="administrator" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.owner.resource.history</option>
             </option>
-        </state>
-
-        <state name="edit_task" class="Workflux\State\VariableState">
-            <transition target="verified">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "verified"</option>
-                </guard>
-            </transition>
-            <transition target="unverified">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "unverified"</option>
-                </guard>
-            </transition>
-            <transition target="administrator">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "administrator"</option>
-                </guard>
-            </transition>
-            <option name="variables">
-                <option name="task_action">
-                    <option name="module">HBDemo_Commenting</option>
-                    <option name="action">Owner.Resource.Modify</option>
-                </option>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.owner.resource</option>
             </option>
-        </state>
+            <option name="resource_hierarchy">
+               <option name="route">hbdemo.commenting.owner.hierarchy</option>
+            </option>
+         </option>
+      </state>
+      
+      <state name="administrator" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="demote">
+            <transition target="verified" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.owner.resource.history</option>
+            </option>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.owner.resource</option>
+            </option>
+            <option name="resource_hierarchy">
+               <option name="route">hbdemo.commenting.owner.hierarchy</option>
+            </option>
+         </option>
+      </state>
 
-        <final name="deleted" />
+      <state name="edit_task" class="Workflux\State\VariableState">
+         <transition target="verified">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "verified"</option>
+            </guard>
+         </transition>
+         <transition target="unverified">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "unverified"</option>
+            </guard>
+         </transition>
+         <transition target="administrator">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "administrator"</option>
+            </guard>
+         </transition>
+         <option name="variables">
+            <option name="task_action">
+               <option name="module">HBDemo_Commenting</option>
+               <option name="action">Owner.Resource.Modify</option>
+            </option>
+         </option>
+      </state>
 
-    </state_machine>
+      <final name="deleted" />
+
+   </state_machine>
 </state_machines>
-
 ```
 
 ###Account workflow configuration
@@ -142,42 +141,42 @@ The **Account** workflow is simpler than the default since it only has two stead
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <state_machines xmlns="urn:schemas-workflux:statemachine:0.5.0">
-    <state_machine name="hbdemo_commenting_account_workflow_default">
+   <state_machine name="hbdemo_commenting_account_workflow_default">
 
-        <initial name="active" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.account.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.account.resource</option>
-                </option>
+      <initial name="active" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.account.resource.history</option>
             </option>
-        </initial>
-
-        <state name="edit_task" class="Workflux\State\VariableState">
-            <transition target="active">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "active"</option>
-                </guard>
-            </transition>
-            <option name="variables">
-                <option name="task_action">
-                    <option name="module">HBDemo_Commenting</option>
-                    <option name="action">Account.Resource.Modify</option>
-                </option>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.account.resource</option>
             </option>
-        </state>
+         </option>
+      </initial>
 
-        <final name="deleted" />
+      <state name="edit_task" class="Workflux\State\VariableState">
+         <transition target="active">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "active"</option>
+            </guard>
+         </transition>
+         <option name="variables">
+            <option name="task_action">
+               <option name="module">HBDemo_Commenting</option>
+               <option name="action">Account.Resource.Modify</option>
+            </option>
+         </option>
+      </state>
 
-    </state_machine>
+      <final name="deleted" />
+
+   </state_machine>
 </state_machines>
 ```
 
@@ -190,73 +189,73 @@ The **Topic** workflow is the same structure as the default except the state nam
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <state_machines xmlns="urn:schemas-workflux:statemachine:0.5.0">
-    <state_machine name="hbdemo_commenting_topic_workflow_default">
+   <state_machine name="hbdemo_commenting_topic_workflow_default">
 
-        <initial name="active" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="promote">
-                <transition target="frozen" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.topic.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.topic.resource</option>
-                </option>
+      <initial name="active" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="promote">
+            <transition target="frozen" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.topic.resource.history</option>
             </option>
-        </initial>
-
-        <state name="frozen" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="demote">
-                <transition target="active" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.owner.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.owner.resource</option>
-                </option>
-                <option name="resource_hierarchy">
-                    <option name="route">hbdemo.commenting.owner.hierarchy</option>
-                </option>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.topic.resource</option>
             </option>
-        </state>
+         </option>
+      </initial>
 
-        <state name="edit_task" class="Workflux\State\VariableState">
-            <transition target="active">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "active"</option>
-                </guard>
-            </transition>
-            <transition target="frozen">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "frozen"</option>
-                </guard>
-            </transition>
-            <option name="variables">
-                <option name="task_action">
-                    <option name="module">HBDemo_Commenting</option>
-                    <option name="action">Topic.Resource.Modify</option>
-                </option>
+      <state name="frozen" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="demote">
+            <transition target="active" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.owner.resource.history</option>
             </option>
-        </state>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.owner.resource</option>
+            </option>
+            <option name="resource_hierarchy">
+               <option name="route">hbdemo.commenting.owner.hierarchy</option>
+            </option>
+         </option>
+      </state>
 
-        <final name="deleted" />
+      <state name="edit_task" class="Workflux\State\VariableState">
+         <transition target="active">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "active"</option>
+            </guard>
+         </transition>
+         <transition target="frozen">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "frozen"</option>
+            </guard>
+         </transition>
+         <option name="variables">
+            <option name="task_action">
+               <option name="module">HBDemo_Commenting</option>
+               <option name="action">Topic.Resource.Modify</option>
+            </option>
+         </option>
+      </state>
 
-    </state_machine>
+      <final name="deleted" />
+
+   </state_machine>
 </state_machines>
 ```
 
@@ -269,42 +268,42 @@ The **Comment** workflow is also simplified to two states, *published* and *dele
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <state_machines xmlns="urn:schemas-workflux:statemachine:0.5.0">
-    <state_machine name="hbdemo_commenting_comment_workflow_default">
+   <state_machine name="hbdemo_commenting_comment_workflow_default">
 
-        <initial name="published" class="Workflux\State\VariableState">
-            <event name="edit">
-                <transition target="edit_task" />
-            </event>
-            <event name="delete">
-                <transition target="deleted" />
-            </event>
-            <option name="read_only_actions">
-                <option name="resource_history">
-                    <option name="route">hbdemo.commenting.comment.resource.history</option>
-                </option>
-                <option name="view_resource">
-                    <option name="route">hbdemo.commenting.comment.resource</option>
-                </option>
+      <initial name="published" class="Workflux\State\VariableState">
+         <event name="edit">
+            <transition target="edit_task" />
+         </event>
+         <event name="delete">
+            <transition target="deleted" />
+         </event>
+         <option name="read_only_actions">
+            <option name="resource_history">
+               <option name="route">hbdemo.commenting.comment.resource.history</option>
             </option>
-        </initial>
-
-        <state name="edit_task" class="Workflux\State\VariableState">
-            <transition target="published">
-                <guard class="Workflux\Guard\VariableGuard">
-                    <option name="expression">current_state == "published"</option>
-                </guard>
-            </transition>
-            <option name="variables">
-                <option name="task_action">
-                    <option name="module">HBDemo_Commenting</option>
-                    <option name="action">Comment.Resource.Modify</option>
-                </option>
+            <option name="view_resource">
+               <option name="route">hbdemo.commenting.comment.resource</option>
             </option>
-        </state>
+         </option>
+      </initial>
 
-        <final name="deleted" />
+      <state name="edit_task" class="Workflux\State\VariableState">
+         <transition target="published">
+            <guard class="Workflux\Guard\VariableGuard">
+               <option name="expression">current_state == "published"</option>
+            </guard>
+         </transition>
+         <option name="variables">
+            <option name="task_action">
+               <option name="module">HBDemo_Commenting</option>
+               <option name="action">Comment.Resource.Modify</option>
+            </option>
+         </option>
+      </state>
 
-    </state_machine>
+      <final name="deleted" />
+
+   </state_machine>
 </state_machines>
 ```
 
