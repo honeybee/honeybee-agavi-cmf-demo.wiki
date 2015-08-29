@@ -18,10 +18,10 @@ Please pick an aggregate root type:
 # the timestamps may be different in your application
 Please choose a migration in which to place generated mappings: 
   [0] 20150804155706:init_view_store
-  [1] 20150804155729:create_owner_type
-  [2] 20150805155352:create_account_type
-  [3] 20150810181512:create_topic_type
-  [4] 20150810224420:create_comment_type
+  [1] 20150804155729:create_owner
+  [2] 20150805155352:create_account
+  [3] 20150810181512:create_topic
+  [4] 20150810224420:create_comment
   [5] none
 > 1
 ```
@@ -31,10 +31,10 @@ This should be repeated for all of our newly configured resources with the `hbde
 ##Elasticsearch mappings
 For each resource the Elasticsearch mapping file is generated in the selected migration folder. Migration folders are located at the module level. For our new module we will be interested in the following files:
 
- * `migration/20150804155729_create_owner_type/owner-standard-20150804155729-mapping.json`
- * `migration/20150805155352_create_account_type/account-standard-20150805155352-mapping.json`
- * `migration/20150810181512_create_topic_type/topic-standard-20150810181512-mapping.json`
- * `migration/20150810224420_create_comment_type/comment-standard-20150810224420-mapping.json`
+ * `migration/20150804155729_create_owner/owner-standard-20150804155729-mapping.json`
+ * `migration/20150805155352_create_account/account-standard-20150805155352-mapping.json`
+ * `migration/20150810181512_create_topic/topic-standard-20150810181512-mapping.json`
+ * `migration/20150810224420_create_comment/comment-standard-20150810224420-mapping.json`
 
 ---
 ######Mapping Generator
@@ -138,7 +138,7 @@ The **Account** has a simple mapping which also contains a default `object` mapp
 ```
 
 ###Topic mapping
-The **Topic** mapping follows the same defaults and includes an `object` type for it's embedded reference to the **Account**.
+The **Topic** mapping follows the same defaults and includes an `object` type for its embedded reference to the **Account**.
 
 ######migration/20150810181512_create_topic_type/topic-standard-20150810181512-mapping.json
 ```json
@@ -194,7 +194,7 @@ The **Topic** mapping follows the same defaults and includes an `object` type fo
 ```
 
 ###Comment mapping
-The **Comment** mapping contains a searchable `content` field with two `object` type mappings for it's reference to **Owner** and **Topic**.
+The **Comment** mapping contains a searchable `content` field with two `object` type mappings for its reference to **Owner** and **Topic**.
 
 ######migration/20150810224420_create_comment_type/comment-standard-20150810224420-mapping.json
 ```json
