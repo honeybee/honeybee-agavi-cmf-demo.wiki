@@ -25,34 +25,34 @@ The generated data will look like this (snippet), which you should copy into the
 
 ```json
 {
-    "hbdemo.commenting.owner": [
-        {
-            "identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697",
-            "@type": "HBDemo\\Commenting\\Owner\\Model\\Aggregate\\Owner",
-            "revision": 97477,
-            "uuid": "25e446d5-cce1-3439-b676-1650680c579d",
-            "short_id": 38492,
-            "language": "de_DE",
-            "version": 33697,
-            "name": "Hartmut Finke-Beer",
-            "email": "uvollbrecht@sager.com",
-            "password_hash": "atque et omnis sequiatque et omnis sequiatque et omnis sequi",
-            "authorization_token": "de83e169d2a6f8f94ee7",
-            "authorization_expires": "1976-09-19T19:03:58.000000+00:00",
-            "images": [
-                {
-	                "location": "owner_image.jpg",
-	                "title": "Ratione est quia et modi voluptatum voluptates.",
-	                "caption": "ut est ea",
-	                "copyright": "non inventore et",
-	                "copyright_url": "https://jacobijackel.com/sed-et-est-pariatur.html",
-	                "source": "tempora non aspernatur",
-	                "width": 200,
-	                "height": 200
-	            }
-            ]
-        }
-    ]
+   "hbdemo.commenting.owner": [
+      {
+         "identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697",
+         "@type": "HBDemo\\Commenting\\Owner\\Model\\Aggregate\\Owner",
+         "revision": 97477,
+         "uuid": "25e446d5-cce1-3439-b676-1650680c579d",
+         "short_id": 38492,
+         "language": "de_DE",
+         "version": 33697,
+         "name": "Hartmut Finke-Beer",
+         "email": "uvollbrecht@sager.com",
+         "password_hash": "atque et omnis sequiatque et omnis sequiatque et omnis sequi",
+         "authorization_token": "de83e169d2a6f8f94ee7",
+         "authorization_expires": "1976-09-19T19:03:58.000000+00:00",
+         "images": [
+            {
+               "location": "owner_image.jpg",
+               "title": "Ratione est quia et modi voluptatum voluptates.",
+               "caption": "ut est ea",
+               "copyright": "non inventore et",
+               "copyright_url": "https://jacobijackel.com/sed-et-est-pariatur.html",
+               "source": "tempora non aspernatur",
+               "width": 200,
+               "height": 200
+            }
+         ]
+      }
+   ]
 }
 ```
 
@@ -68,26 +68,26 @@ Since valid relationships are required for proper operation, we will copy `ident
 
 ```json
 {
-    "hbdemo.commenting.account": [
-        {
-            "identifier": "hbdemo.commenting.account-e7e9e6a8-2294-3aa7-a208-c0354daad87d-de_DE-9971",
-            "@type": "HBDemo\\Commenting\\Account\\Model\\Aggregate\\Account",
-            "revision": 54713,
-            "uuid": "e7e9e6a8-2294-3aa7-a208-c0354daad87d",
-            "short_id": 52893,
-            "language": "de_DE",
-            "version": 9971,
-            "name": "Dr. Francisco Ortmann B.A.",
-            "account_token": "b5893afcc870b4620ab9",
-            "owner": [
-                {
-                    "@type": "owner",
-                    "identifier": "d45ddfb3-c942-32c0-8ee8-3792ab0e2cb2",
-                    "referenced_identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697"
-                }
-            ]
-        }
-    ]
+   "hbdemo.commenting.account": [
+      {
+         "identifier": "hbdemo.commenting.account-e7e9e6a8-2294-3aa7-a208-c0354daad87d-de_DE-9971",
+         "@type": "HBDemo\\Commenting\\Account\\Model\\Aggregate\\Account",
+         "revision": 54713,
+         "uuid": "e7e9e6a8-2294-3aa7-a208-c0354daad87d",
+         "short_id": 52893,
+         "language": "de_DE",
+         "version": 9971,
+         "name": "Dr. Francisco Ortmann B.A.",
+         "account_token": "b5893afcc870b4620ab9",
+         "owner": [
+            {
+               "@type": "owner",
+               "identifier": "d45ddfb3-c942-32c0-8ee8-3792ab0e2cb2",
+               "referenced_identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697"
+            }
+         ]
+      }
+   ]
 }
 ```
 
@@ -105,27 +105,27 @@ As before, this fixture contains an `account.referenced_identifer` value from th
 
 ```json
 {
-    "hbdemo.commenting.topic": [
-        {
-            "identifier": "hbdemo.commenting.topic-bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8-de_DE-25040",
-            "@type": "HBDemo\\Commenting\\Topic\\Model\\Aggregate\\Topic",
-            "revision": 25482,
-            "uuid": "bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8",
-            "short_id": 17510,
-            "language": "de_DE",
-            "version": 25040,
-            "url": "http://www.jopich.com/qui-ducimus-et-eum-maiores-ipsam",
-            "title": "Eius voluptatem earum optio explicabo nesciunt asperiores.",
-            "description": "tenetur sequi eum officia qui",
-            "account": [
-                {
-                    "@type": "account",
-                    "identifier": "57f4e3e1-c17f-3ae3-839f-e9d303ec793d",
-                    "referenced_identifier": "hbdemo.commenting.account-e7e9e6a8-2294-3aa7-a208-c0354daad87d-de_DE-9971"
-                }
-            ]
-        }
-    ]
+   "hbdemo.commenting.topic": [
+      {
+         "identifier": "hbdemo.commenting.topic-bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8-de_DE-25040",
+         "@type": "HBDemo\\Commenting\\Topic\\Model\\Aggregate\\Topic",
+         "revision": 25482,
+         "uuid": "bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8",
+         "short_id": 17510,
+         "language": "de_DE",
+         "version": 25040,
+         "url": "http://www.jopich.com/qui-ducimus-et-eum-maiores-ipsam",
+         "title": "Eius voluptatem earum optio explicabo nesciunt asperiores.",
+         "description": "tenetur sequi eum officia qui",
+         "account": [
+            {
+               "@type": "account",
+               "identifier": "57f4e3e1-c17f-3ae3-839f-e9d303ec793d",
+               "referenced_identifier": "hbdemo.commenting.account-e7e9e6a8-2294-3aa7-a208-c0354daad87d-de_DE-9971"
+            }
+         ]
+      }
+   ]
 }
 ```
 
@@ -143,32 +143,32 @@ In this fixture, we see two references to identifiers that can be found in the o
 
 ```json
 {
-    "hbdemo.commenting.comment": [
-        {
-            "identifier": "hbdemo.commenting.comment-d1b7514d-ba05-31ee-b73e-19c410163f62-de_DE-85019",
-            "@type": "HBDemo\\Commenting\\Comment\\Model\\Aggregate\\Comment",
-            "revision": 77189,
-            "uuid": "d1b7514d-ba05-31ee-b73e-19c410163f62",
-            "short_id": 35720,
-            "language": "de_DE",
-            "version": 85019,
-            "content": "Eum sequi et aut adipisci nam qui eum.",
-            "topic": [
-                {
-                    "@type": "topic",
-                    "identifier": "b8ffa625-0550-3b4e-b511-1a770576f40b",
-                    "referenced_identifier": "hbdemo.commenting.topic-bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8-de_DE-25040"
-                }
-            ],
-            "owner": [
-                {
-                    "@type": "owner",
-                    "identifier": "6140f6c7-f3cc-34e8-adf1-63887c727814",
-                    "referenced_identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697"
-                }
-            ]
-        }
-    ]
+   "hbdemo.commenting.comment": [
+      {
+         "identifier": "hbdemo.commenting.comment-d1b7514d-ba05-31ee-b73e-19c410163f62-de_DE-85019",
+         "@type": "HBDemo\\Commenting\\Comment\\Model\\Aggregate\\Comment",
+         "revision": 77189,
+         "uuid": "d1b7514d-ba05-31ee-b73e-19c410163f62",
+         "short_id": 35720,
+         "language": "de_DE",
+         "version": 85019,
+         "content": "Eum sequi et aut adipisci nam qui eum.",
+         "topic": [
+            {
+               "@type": "topic",
+               "identifier": "b8ffa625-0550-3b4e-b511-1a770576f40b",
+               "referenced_identifier": "hbdemo.commenting.topic-bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8-de_DE-25040"
+            }
+         ],
+         "owner": [
+            {
+               "@type": "owner",
+               "identifier": "6140f6c7-f3cc-34e8-adf1-63887c727814",
+               "referenced_identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697"
+            }
+         ]
+      }
+   ]
 }
 ```
 
@@ -188,7 +188,9 @@ class Fixture_20150810231335_InitialTestData extends Fixture
 {
     public function import(FixtureTargetInterface $fixture_target)
     {
-        $this->copyFixtureAssetsToTempLocation(__DIR__ . DIRECTORY_SEPARATOR . 'assets');
+        $this->copyFixtureAssetsToTempLocation(
+            __DIR__ . DIRECTORY_SEPARATOR . 'assets'
+        );
 
         foreach ($this->getFixtureFiles() as $filename) {
             $this->importFixtureFile($filename);
