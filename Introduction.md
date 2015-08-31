@@ -6,7 +6,7 @@ The demonstration application is based on the domain of a simple public commenti
 ##Demo Domain
 This domain diagram describes the resources and relationships we would like to recreate in our application.
 
-![Image of context schema](https://github.com/MrHash/honeybee-agavi-cmf-demo/blob/master/cookbook/images/context_schema.png)
+[[images/context_schema.png]]
 
 As you go through the cookbook we will explain how to construct this architecture and demonstrate many capabilies of the framework.
 
