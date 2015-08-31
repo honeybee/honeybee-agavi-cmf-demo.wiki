@@ -1,0 +1,1 @@
+This wiki is currently being expanded as the demo application and underlying libraries are improved. If you have questions you can find support at irc://irc.freenode.org/honeybee.
