@@ -9,7 +9,7 @@ Every aggregate root type has an associated workflow which manages its state and
 ##The default workflow
 The default state machine has three states: `edit`, `published` and `deleted`. It also has a special state named `edit_task` which is used by Honeybee to handle the proceeding of the workflow state back to the original state after an edit. The default workflow can be visualised as follows.
 
-![Image of default entity workflow](https://github.com/MrHash/honeybee-agavi-cmf-demo/blob/master/cookbook/images/workflow_default.png)
+[[images/workflow_default.png]]
 
 ##Configuring workflow states
 The workflows are expected to start at an *initial* state, be *promoted* and *demoted* between intermediary states, and *deleted* to a *final* irreversible state. Each state (except the final state) allows definition of named *events* which must specify a transition *target* state which optionally may have a *guard* definition which checks if the state transition is allowed. The entities in our demo need slightly different workflows from the default. We can easily modify the default configuration to suit our needs.
@@ -25,7 +25,7 @@ Workflow and state management is provided by the [Workflux][1] library. This too
 ###Owner workflow configuration 
 The **Owner** has the most complicated workflow with four states, *unverified*, *verified*, *administrator*, and *deleted*. The configuraton has been modified from the default by renaming some states and introducing a new one. The state machine can be visualised as follows.
 
-![Image of Owner entity workflow](https://github.com/MrHash/honeybee-agavi-cmf-demo/blob/master/cookbook/images/workflow_owner.png)
+[[images/workflow_owner.png]]
 
 ######config/Owner/workflows.xml
 ```xml
@@ -135,7 +135,7 @@ The **Owner** has the most complicated workflow with four states, *unverified*, 
 ###Account workflow configuration
 The **Account** workflow is simpler than the default since it only has two steady states, *active* and *deleted*.
 
-![Image of Account entity workflow](https://github.com/MrHash/honeybee-agavi-cmf-demo/blob/master/cookbook/images/workflow_account.png)
+[[images/workflow_account.png]]
 
 ######config/Account/workflows.xml
 ```xml
@@ -183,7 +183,7 @@ The **Account** workflow is simpler than the default since it only has two stead
 ###Topic workflow configuration
 The **Topic** workflow is the same structure as the default except the state names have been renamed to *active*,  *frozen* and *deleted* which are more meaningful for this subject.
 
-![Image of Topic entity workflow](https://github.com/MrHash/honeybee-agavi-cmf-demo/blob/master/cookbook/images/workflow_topic.png)
+[[images/workflow_topic.png]]
 
 ######config/Topic/workflows.xml
 ```xml
@@ -262,7 +262,7 @@ The **Topic** workflow is the same structure as the default except the state nam
 ###Comment workflow configuration
 The **Comment** workflow is also simplified to two states, *published* and *deleted*.
 
-![Image of Comment entity workflow](https://github.com/MrHash/honeybee-agavi-cmf-demo/blob/master/cookbook/images/workflow_comment.png)
+[[images/workflow_comment.png]]
 
 ######config/Comment/workflows.xml
 ```xml
