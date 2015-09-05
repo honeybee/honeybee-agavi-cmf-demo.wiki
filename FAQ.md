@@ -4,6 +4,6 @@ Here we provide answers to common questions arising from working with the Honeyb
 
 ##Entities
 
-##Event Handling
+##Events
 
 ##Workflows
