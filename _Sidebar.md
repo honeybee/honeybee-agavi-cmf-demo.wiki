@@ -16,7 +16,7 @@
 
 **FAQ**
 
-1. [[General|FAQ#General]]
-2. [[Entities|FAQ#Entities]]
-3. [[Event Handline|FAQ#Event-Handling]]
-4. [[Workflows|FAQ#Workflows]]
+1. [[General|FAQ#general]]
+2. [[Entities|FAQ#entities]]
+3. [[Event Handline|FAQ#event-handling]]
+4. [[Workflows|FAQ#workflows]]
