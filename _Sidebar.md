@@ -18,5 +18,5 @@
 
 1. [[General|FAQ#general]]
 2. [[Entities|FAQ#entities]]
-3. [[Event Handline|FAQ#event-handling]]
+3. [[Event Handling|FAQ#event-handling]]
 4. [[Workflows|FAQ#workflows]]
