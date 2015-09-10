@@ -3,7 +3,7 @@ In order to build an application we need to create a new module representing our
 
 ---
 ######Scaffolding skeletons
-The scaffolding utilities make use generic skeletons which can be defined in the `dev/skeletons` folder. It is possible to customise and create your own skeletons and generate them using the same tools.
+The scaffolding utilities make use of generic skeletons which can be defined in the `dev/skeletons` folder. It is possible to customise and create your own skeletons and generate them using the same tools.
 
 ---
 
