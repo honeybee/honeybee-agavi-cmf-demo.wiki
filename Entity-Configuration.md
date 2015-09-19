@@ -22,6 +22,17 @@ The `aggregate root` defines the complete entity type structure including *attri
 ###Owner configuration
 The **Owner** resource is simple with no relationships to other types. For the aggregate root type we have specified a number of attributes and their options. Each attribute has an attribute type which determines it's expected format, validation and serialization expectations.
 
+The following table summaries the entity configuration:
+
+Attribute | Type | Description
+--------- | ---- | -----------
+name | text | The name of the owner as a string
+email | email | A valid email address string
+password_hash | text | A 60 character string hash for authentication
+authorization_token | token | A generated 20 character authorization token
+authorization_expires | timestamp | An ISO8601 authorization expiry date
+images | image-list | An embedded collection of `Image` entities
+
 ######config/Owner/entity_schema/aggregate_root.xml
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -131,6 +142,14 @@ Each entity in the system has default attributes which are required in order for
 
 ###Account configuration
 The **Account** is expected to have a **n:1** relationship to **Owner**. Here we introduce a new attribute type named `entity-reference-list`. This is a collection object which contains references to entities as specified in the `entity_types` option. The definition for the referenced entity types appear below in the `reference_definitions` section.
+
+The following table summaries the entity configuration:
+
+Attribute | Type | Description
+--------- | ---- | -----------
+name | text | The name of the account as a string
+account_token | token | A generated 20 character account token
+owner | entity-reference-list | A reference to an account owner
 
 ######config/Account/entity_schema/aggregate_root.xml
 ```xml
@@ -244,6 +263,15 @@ Mirrored values in projections are kept up to date simply by configuring a resou
 ###Topic configuration
 The **Topic** has an **n:1** relationship to an **Account**. The configuration is similar to the **Account** entity types.
 
+The following table summaries the entity configuration:
+
+Attribute | Type | Description
+--------- | ---- | -----------
+url | url | A valid 
+title | text | A 100 character topic title string
+description | text | A free text description
+account | entity-reference-list | A reference to a topic account
+
 ######config/Topic/entity_schema/aggregate_root.xml
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -349,6 +377,14 @@ The `standard` projection type for the **Topic** includes a mirrored value from 
 
 ###Comment entity configuration
 The **Comment** has a **n:1** realtionship with both **Owner** (the person who created the comment) and **Topic** (the topic the comment refers to). The configuration of the aggregate root type extends the concept introduced earlier.
+
+The following table summaries the entity configuration:
+
+Attribute | Type | Description
+--------- | ---- | -----------
+content | string | A free text comment content string 
+topic | entity-reference-list | A reference to a topic
+owner | entity-reference-list | A reference to a comment owner
 
 ######config/Comment/entity_schema/aggregate_root.xml
 ```xml
