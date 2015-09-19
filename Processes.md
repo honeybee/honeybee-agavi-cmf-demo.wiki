@@ -81,36 +81,18 @@ We start by writing a process state machine which defines how to handle entity s
 </state_machines>
 ```
 
-This state machine configuration handles the `deleted` state propagation for all projections. Now we make the process globally available across the application by adding the following snippet to our services configuration.
+This state machine configuration handles the `deleted` state propagation for all projections. Now we make the process globally available across the application by adding the following snippet to our configuration.
 
-######app/config/services.xml (snippet)
+######config/process.xml (snippet)
 ```xml
 <ae:configuration>
-   <service_map>
-      <service_definitions>
-         <service name="honeybee.infrastructure.process_map">
-            <class>Honeybee\Infrastructure\ProcessManager\ProcessMap</class>
-            <provisioner>
-               <class>Honeybee\FrameworkBinding\Agavi\Provisioner\ProcessMapProvisioner</class>
-               <settings>
-                  <setting name="processes">
-                     <setting name="state_propagation_process">
-                        <setting name="state_machine_builder">
-                           Honeybee\Infrastructure\ProcessManager\StateMachine\StateMachineBuilder
-                        </setting>
-                        <setting name="builder_settings">
-                           <setting name="state_machine_definition">
-                              %core.modules_dir%/HBDemo_Commenting/process/state_propagation.xml
-                           </setting>
-                           <setting name="name">state_propagation_process</setting>
-                        </setting>
-                     </setting>
-                  </setting>
-               </settings>
-            </provisioner>
-         </service>
-      </service_definitions>
-   </service_map>
+   <processes>
+      <process name="state_propagation_process">
+         <builder class="Honeybee\Infrastructure\ProcessManager\StateMachine\StateMachineBuilder">
+            <setting name="state_machine_definition">%core.modules_dir%/HBDemo_Commenting/process/state_propagation.xml</setting>
+         </builder>
+      </process>
+   </processes>
 </ae:configuration>
 ```
 
