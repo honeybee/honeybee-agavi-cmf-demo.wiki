@@ -44,33 +44,20 @@ We start by writing a process state machine which defines how to handle entity s
          <!--
             e.g. if the entity undergoing processing is an *Account* and the 
             state of the incoming event is 'deleted' then we proceed to execute
-            'delete' event on the account workflow.
+            'delete' command on the account workflow
          -->
          <option name="transition_map">
             <option name="hbdemo.commenting.account">
+               <option name="command">HBDemo\Commenting\Account\Model\Task\ProceedAccountWorkflow\ProceedAccountWorkflowCommand</option>
                <option name="deleted">delete</option>
             </option>
             <option name="hbdemo.commenting.topic">
+               <option name="command">HBDemo\Commenting\Topic\Model\Task\ProceedTopicWorkflow\ProceedTopicWorkflowCommand</option>
                <option name="deleted">delete</option>
             </option>
             <option name="hbdemo.commenting.comment">
+               <option name="command">HBDemo\Commenting\Comment\Model\Task\ProceedCommentWorkflow\ProceedCommentWorkflowCommand</option>
                <option name="deleted">delete</option>
-            </option>
-         </option>
-         
-         <!--
-            For convenience the command map specifies the command to create when 
-            a workflow state needs to be proceeded.
-         -->
-         <option name="command_map">
-            <option name="hbdemo.commenting.account">
-               HBDemo\Commenting\Account\Model\Task\ProceedAccountWorkflow\ProceedAccountWorkflowCommand
-            </option>
-            <option name="hbdemo.commenting.topic">
-               HBDemo\Commenting\Topic\Model\Task\ProceedTopicWorkflow\ProceedTopicWorkflowCommand
-            </option>
-            <option name="hbdemo.commenting.comment">
-               HBDemo\Commenting\Comment\Model\Task\ProceedCommentWorkflow\ProceedCommentWorkflowCommand
             </option>
          </option>
       </state>
