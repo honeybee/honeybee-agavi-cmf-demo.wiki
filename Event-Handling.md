@@ -39,7 +39,7 @@ The **Acount** projection has a mirrored value `name` from its related **Owner**
    <ae:configuration>
       <event_bus>
          <channels>
-            <channel name="honeybee.events.domain">
+            <channel name="honeybee.events.infrastructure">
                <subscriptions>
                   <subscription enabled="true">
                      <transport>sync</transport>
@@ -47,7 +47,7 @@ The **Acount** projection has a mirrored value `name` from its related **Owner**
                         <setting name="expression">&hbdemo_commenting_account_related_entity_events;</setting>
                      </filter>
                      <handler implementor="\Honeybee\Projection\EventHandler\RelationProjectionUpdater">
-                        <setting name="projection_type">hbdemo.commenting.account</setting>
+                        <setting name="projection_type">hbdemo.commenting.account::projection.standard</setting>
                      </handler>
                   </subscription>
                </subscriptions>
@@ -60,7 +60,7 @@ The **Acount** projection has a mirrored value `name` from its related **Owner**
                      <setting name="expression">&hbdemo_commenting_account_related_entity_events;</setting>
                   </filter>
                   <handler implementor="\Honeybee\Projection\EventHandler\RelationProjectionUpdater">
-                     <setting name="projection_type">hbdemo.commenting.account</setting>
+                     <setting name="projection_type">hbdemo.commenting.account::projection.standard</setting>
                   </handler>
                </subscription>
             </channel>
