@@ -28,7 +28,7 @@ The generated data will look like this (snippet), which you should copy into the
    "hbdemo.commenting.owner": [
       {
          "identifier": "hbdemo.commenting.owner-25e446d5-cce1-3439-b676-1650680c579d-de_DE-33697",
-         "@type": "HBDemo\\Commenting\\Owner\\Model\\Aggregate\\Owner",
+         "@type": "hbdemo.commenting.owner",
          "revision": 97477,
          "uuid": "25e446d5-cce1-3439-b676-1650680c579d",
          "short_id": 38492,
@@ -71,7 +71,7 @@ Since valid relationships are required for proper operation, we will copy `ident
    "hbdemo.commenting.account": [
       {
          "identifier": "hbdemo.commenting.account-e7e9e6a8-2294-3aa7-a208-c0354daad87d-de_DE-9971",
-         "@type": "HBDemo\\Commenting\\Account\\Model\\Aggregate\\Account",
+         "@type": "hbdemo.commenting.account",
          "revision": 54713,
          "uuid": "e7e9e6a8-2294-3aa7-a208-c0354daad87d",
          "short_id": 52893,
@@ -108,7 +108,7 @@ As before, this fixture contains an `account.referenced_identifer` value from th
    "hbdemo.commenting.topic": [
       {
          "identifier": "hbdemo.commenting.topic-bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8-de_DE-25040",
-         "@type": "HBDemo\\Commenting\\Topic\\Model\\Aggregate\\Topic",
+         "@type": "hbdemo.commenting.type",
          "revision": 25482,
          "uuid": "bc47bab1-c9b0-3e07-b9e9-8220ba56c0a8",
          "short_id": 17510,
@@ -146,7 +146,7 @@ In this fixture, we see two references to identifiers that can be found in the o
    "hbdemo.commenting.comment": [
       {
          "identifier": "hbdemo.commenting.comment-d1b7514d-ba05-31ee-b73e-19c410163f62-de_DE-85019",
-         "@type": "HBDemo\\Commenting\\Comment\\Model\\Aggregate\\Comment",
+         "@type": "hbdemo.commenting.comment",
          "revision": 77189,
          "uuid": "d1b7514d-ba05-31ee-b73e-19c410163f62",
          "short_id": 35720,
