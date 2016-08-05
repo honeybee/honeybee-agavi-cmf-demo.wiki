@@ -94,7 +94,7 @@ images | image-list | An embedded collection of `Image` entities
 </type_schema>
 ```
 
-The default `standard` projection type configuration includes the attributes from the aggregate root type configuration, so we have nothing to add to the default for this projection.
+The default `Standard` projection type configuration includes the attributes from the aggregate root type configuration, so we have nothing to add to the default for this projection.
 
 ######config/Owner/entity_schema/projection/standard.xml
 ```xml
@@ -106,11 +106,12 @@ The default `standard` projection type configuration includes the attributes fro
       <implementor>\Honeybee\Projection\ProjectionType</implementor>
       <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
       <description>
-         Defines the (normalized) strucuture of a default owner projection.
+         Defines the (normalized) structure of a Standard Owner projection.
       </description>
       <options>
          <option name="vendor">HBDemo</option>
          <option name="package">Commenting</option>
+         <option name="variant">Standard</option>
          <option name="is_hierarchical">false</option>
       </options>
       <!-- attribute definitions -->
@@ -124,17 +125,14 @@ The default `standard` projection type configuration includes the attributes fro
 
 ---
 ######Default Entity Attributes
-Each entity in the system has default attributes which are required in order for them to function correctly in the system. They are as follows:
+Each Aggregate Root in the system has default attributes which are required in order for them to function correctly in the system. They are as follows:
 
- * **@type**: the *FQCN* of the current entity type
+ * **@type**: the sanitised prefix of the current entity type
  * **identifier**: system generated string of format: `type_prefix-uuid-language-version`
  * **revision**: integer representing the revision of the document
  * **uuid**: uuidv4 string
- * **short_id**: (optional) integer representing a convenience id
  * **language**: locale string
  * **version**: integer representing the version of the document
- * **created_at**: ISO8601 creation timestamp
- * **modified_at**: ISO8601 modification timestamp
  * **workflow_state**: string containing the initial workflow state for the entity
  * **workflow_parameters**: array containing the parameters for the entity workflow
 
@@ -211,7 +209,7 @@ owner | entity-reference-list | A reference to an account owner
 </type_schema>
 ```
 
-The `standard` projection includes the attributes from the aggregate root type, so we must also provide a reference definition for the projection. In this example the projection is configured to mirror the value of `name` from the referenced  **Owner** entity to the **Account** document when stored. This enables searching by referenced entity values and for displaying human readable information while keeping all required data in a single document without the need for joining.
+The `Standard` projection includes the attributes from the aggregate root type, so we must also provide a reference definition for the projection. In this example the projection is configured to mirror the value of `name` from the referenced  **Owner** entity to the **Account** document when stored. This enables searching by referenced entity values and for displaying human readable information while keeping all required data in a single document without the need for joining.
 
 ######config/Account/entity_schema/projection/standard.xml
 ```xml
@@ -223,11 +221,12 @@ The `standard` projection includes the attributes from the aggregate root type, 
       <implementor>\Honeybee\Projection\ProjectionType</implementor>
       <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
       <description>
-         Defines the (normalized) strucuture of a default account projection.
+         Defines the (normalized) structure of a Standard Account projection.
       </description>
       <options>
          <option name="vendor">HBDemo</option>
          <option name="package">Commenting</option>
+         <option name="variant">Standard</option>
          <option name="is_hierarchical">false</option>
       </options>
       <!-- attribute definitions -->
@@ -282,7 +281,7 @@ account | entity-reference-list | A reference to a topic account
       <implementor>\Honeybee\Model\Aggregate\AggregateRootType</implementor>
       <entity_implementor>\Honeybee\Model\Aggregate\AggregateRoot</entity_implementor>
       <description>
-         Defines a set of attributes that are used to manage the topic 
+         Defines a set of attributes that are used to manage the Topic 
          aggregate root.
       </description>
       <options>
@@ -332,7 +331,7 @@ account | entity-reference-list | A reference to a topic account
 </type_schema>
 ```
 
-The `standard` projection type for the **Topic** includes a mirrored value from the referenced **Account** entity.
+The `Standard` projection type for the **Topic** includes a mirrored value from the referenced **Account** entity.
 
 ######config/Topic/entity_schema/projection/standard.xml
 ```xml
@@ -344,11 +343,12 @@ The `standard` projection type for the **Topic** includes a mirrored value from 
       <implementor>\Honeybee\Projection\ProjectionType</implementor>
       <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
       <description>
-         Defines the (normalized) strucuture of the standard topic projection.
+         Defines the (normalized) structure of the Standard Topic projection.
       </description>
       <options>
          <option name="vendor">HBDemo</option>
          <option name="package">Commenting</option>
+         <option name="variant">Standard</option>
          <option name="is_hierarchical">false</option>
       </options>
       <!-- attribute definitions -->
@@ -376,7 +376,7 @@ The `standard` projection type for the **Topic** includes a mirrored value from 
 ```
 
 ###Comment entity configuration
-The **Comment** has a **n:1** realtionship with both **Owner** (the person who created the comment) and **Topic** (the topic the comment refers to). The configuration of the aggregate root type extends the concept introduced earlier.
+The **Comment** has a **n:1** relationship with both **Owner** (the person who created the comment) and **Topic** (the topic the comment refers to). The configuration of the aggregate root type extends the concept introduced earlier.
 
 The following table summaries the entity configuration:
 
@@ -447,7 +447,7 @@ owner | entity-reference-list | A reference to a comment owner
 </type_schema>
 ```
 
-The `standard` projection also extends the same configuration concept where we mirror useful values into our **Comment** document.
+The `Standard` projection also extends the same configuration concept where we mirror useful values into our **Comment** document.
 
 ######config/Comment/entity_schema/projection/standard.xml
 ```xml
@@ -459,11 +459,12 @@ The `standard` projection also extends the same configuration concept where we m
       <implementor>\Honeybee\Projection\ProjectionType</implementor>
       <entity_implementor>\Honeybee\Projection\Projection</entity_implementor>
       <description>
-         Defines the (normalized) strucuture of the standard comment projection.
+         Defines the (normalized) structure of the Standard Comment projection.
       </description>
       <options>
          <option name="vendor">HBDemo</option>
          <option name="package">Commenting</option>
+         <option name="variant">Standard</option>
          <option name="is_hierarchical">false</option>
       </options>
       <!-- attribute definitions -->
